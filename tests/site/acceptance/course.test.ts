@@ -7,8 +7,9 @@ let site: Awaited<ReturnType<typeof openSite>>;
 beforeAll(async () => { site = await openSite(); });
 afterAll(async () => { await site?.close(); });
 
+/** 換到另一頁，等新的內容畫好才繼續（網站換頁後會把焦點移到 main，所以先移開焦點） */
 const go = async (page: Page, hash: string) => {
-  await page.evaluate((h) => { location.hash = h; }, hash);
+  await page.evaluate((h) => { (document.activeElement as HTMLElement).blur(); location.hash = h; }, hash);
   await page.waitForFunction((h) => location.hash === `#${h}` && document.activeElement?.id === 'main', hash);
 };
 /** 路線圖上的所有站，依學習順序 */
@@ -37,7 +38,7 @@ test('從首頁開始第一站，完成三題測驗後可以接著下一站，�
   await answer(page);
   await page.getByText(/答對 \d 題，這一站完成/).waitFor();
   await page.getByRole('link', { name: /^下一站：/ }).click();
-  expect(await page.getByRole('heading', { level: 1 }).textContent()).not.toBe('先存安全墊');
+  await page.getByRole('heading', { level: 1, name: '認識通膨' }).waitFor();
 
   await go(page, 'map-home');
   await page.reload();
