@@ -1,6 +1,6 @@
 ---
 name: atdd
-description: 本 repo 的 ATDD 規則，Python 投資輔助系統（pytest）和 Astro 網站（Vitest ＋ Testing Library ＋ msw-fetch-mock）都適用：新功能的第一個驗收測試一定要先寫、而且要確認紅燈原因正確；issue 的每條驗收條件在合併前都要有測試。附 pytest／Streamlit AppTest／DI（composition root）／網站測試分層的寫法與三個檢查 script，2026-11 實測驗證。只要要寫程式、開發功能、修 bug、寫或改測試、處理 issue、建立新模組（回測器、持股追蹤、比較器、資料來源），或改網站元件、外掛、版面、設定，都一定要先讀。即使使用者只說「幫我做 XX」「把 issue #N 做掉」「改一下網站」而沒提到測試也要使用。網站的建站與設定細節另見 astro-starlight skill。
+description: 本 repo 的 ATDD 規則，Python 投資輔助系統（pytest）和 課程網站（Vitest ＋ Playwright）都適用：新功能的第一個驗收測試一定要先寫、而且要確認紅燈原因正確；issue 的每條驗收條件在合併前都要有測試。附 pytest／Streamlit AppTest／DI（composition root）／網站測試分層的寫法與三個檢查 script，2026-11 實測驗證。只要要寫程式、開發功能、修 bug、寫或改測試、處理 issue、建立新模組（回測器、持股追蹤、比較器、資料來源），或改網站課程、版面、設定，都一定要先讀。即使使用者只說「幫我做 XX」「把 issue #N 做掉」「改一下網站」而沒提到測試也要使用。
 ---
 
 # ATDD（本專案規則）
@@ -33,7 +33,7 @@ description: 本 repo 的 ATDD 規則，Python 投資輔助系統（pytest）和
 4. **測試不連網，外部依賴透過 DI 替換**
    - use case 透過參數接收依賴（`Protocol`），只有最外層從 composition root（`container.py`）取得
    - 測試直接把 Fake 傳給 use case；UI 測試用 `override()` 換掉 container
-   - 網站：元件的資料和 base 用 props 傳入；HTTP 由 msw-fetch-mock 攔截，沒設定的請求一律失敗
+   - 網站：`openSite()` 擋掉所有站外請求
 5. **為既有行為補測試時，故意弄壞一次**：測試一寫就綠，沒有紅燈可確認。暫時把程式改壞（重現 bug），確認測試失敗而且訊息指出問題，再改回來
 
 ## 測試的保護力比數量重要
@@ -42,7 +42,6 @@ description: 本 repo 的 ATDD 規則，Python 投資輔助系統（pytest）和
 
 ```bash
 uv run --with mutmut==3.8.1 mutmut run && uv run --with mutmut==3.8.1 mutmut results   # Python
-npm run test:mutation                                                                   # TS／JS
 ```
 
 ## 完成前：用真實資料跑一次
@@ -55,7 +54,7 @@ npm run test:mutation                                                           
 
 ## 全站規則：每一頁都測，不只測這次改的地方
 
-一個功能的測試只看那個功能，改 A 弄壞 B 時兩邊都是綠燈（2026-11-04：#54 把手機表頭藏起來，#50 的名詞小卡就點不到了）。網站一定要成立的規則（對齊、連結點得到、不用左右滑）寫成對**每一頁**都跑的測試（`tests/site/browser/site-wide.test.ts`）。
+一個功能的測試只看那個功能，改 A 弄壞 B 時兩邊都是綠燈（2026-11-04：#54 把手機表頭藏起來，#50 的名詞小卡就點不到了）。網站一定要成立的規則（對齊、連結點得到、不用左右滑）寫成對**每一頁**都跑的測試（例如 `tests/site/acceptance/course.test.ts` 的「每一頁都不用左右滑」）。
 
 新加的規則測試要在**有問題的版本**上先跑：紅燈、列出的問題和肉眼看到的一致、沒有誤報，才算可信。斷言用 `expect(list.join('\n')).toBe('')`，失敗時直接看到是哪幾項。
 
@@ -94,25 +93,18 @@ GH_TOKEN=$(gh auth token -u recca0120) python3 .claude/skills/atdd/scripts/check
 
 `check_red.py` 要指定**第一個測試的 node id**：其他測試還是範本時，對整個檔案執行會把範本判定為不合格。
 
-## 網站（Astro）
+## 網站
 
-網站功能同樣適用上面的硬規則，工具換成 Vitest。完整寫法、限制與實測結果見 `references/vitest-site.md`。
+網站是 `public/` 的靜態檔案，沒有 build。驗收測試用 Vitest ＋ Playwright 打開真正的頁面操作，同樣適用上面的硬規則。
 
 ```bash
-npm run test:site                      # build ＋ 全部網站測試（驗收、元件、外掛、瀏覽器）
-npx vitest run --project node          # 不需要瀏覽器的部分
-python3 .claude/skills/atdd/scripts/check_red.py "tests/site/acceptance/xxx.test.ts::<describe> > [#N-1] <測試名稱>"
+npm test                               # 全部網站測試（需要本機 Chrome）
+python3 .claude/skills/atdd/scripts/check_red.py "tests/site/acceptance/course.test.ts::[#N-1] <測試名稱>"
 GH_TOKEN=$(gh auth token -u recca0120) python3 .claude/skills/atdd/scripts/check_criteria.py N --tests tests --tests .claude/skills/atdd/scripts/tests
 ```
 
-| 層 | 目錄 | 打在哪裡 |
-|---|---|---|
-| 驗收（主幹） | `tests/site/acceptance/` | build 好的 `dist/` HTML，Testing Library `getByRole` 查詢。第一個驗收測試寫在這層 |
-| 元件 | `tests/site/components/` | Astro Container API，資料與 base 用 props 傳入 |
-| 外掛 | `tests/site/plugins/` | rehype 外掛，用 unified 直接跑 |
-| 瀏覽器 | `tests/site/browser/` | Vitest Browser Mode ＋ Chrome：版面、互動 |
-
-驗收和瀏覽器測試讀的是 `dist/`：改了程式要先 build，否則測到的是舊網站。
+- `tests/site/support/site.ts` 的 `openSite()` 在 `/investment/` 提供 `public/`，並擋掉所有站外請求
+- `tests/site/acceptance/`：使用者看得到的行為；`tests/site/lib/`：共用資料格式
 
 ## 測試分層（Python）
 
@@ -140,7 +132,6 @@ GH_TOKEN=$(gh auth token -u recca0120) python3 .claude/skills/atdd/scripts/check
 | 選擇 Fake／Stub／Mock、寫契約測試 | `references/test-doubles.md` |
 | 做有畫面的功能 | `references/streamlit-apptest.md` |
 | 第一次建立 Python 專案或調整 pytest 設定 | `references/pytest-setup.md` |
-| 寫網站測試（驗收、元件、外掛、瀏覽器、HTTP） | `references/vitest-site.md` |
 | 檢查測試的保護力、判斷漏網的突變、手動突變 | `references/mutation-testing.md` |
 | 想看完整可執行的例子 | `assets/example/`（回測器：驗收、UI、性質測試、container，共 7 個測試） |
 

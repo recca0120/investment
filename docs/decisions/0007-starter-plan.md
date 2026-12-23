@@ -8,7 +8,7 @@ title: 0007 個人入門方案：先練習 3 個月，再走核心＋衛星
 
 ## 背景
 
-使用者是股市新手。[入門方案](../knowledge/04-starter-plans.md)整理了四種起步方式，但一直沒選定。原本直接請使用者提供「金額、期間、風險承受度」，新手很難回答，所以改成問生活化的問題（自我檢查），再對照一般原則。
+使用者是股市新手。[入門方案](https://github.com/recca0120/investment/blob/e835578a04021a2a5c73706515856fec2cef154b/docs/knowledge/04-starter-plans.md)整理了四種起步方式，但一直沒選定。原本直接請使用者提供「金額、期間、風險承受度」，新手很難回答，所以改成問生活化的問題（自我檢查），再對照一般原則。
 
 ## 自我檢查的結果（只記判斷用的類別，不記金額）
 
@@ -45,5 +45,5 @@ title: 0007 個人入門方案：先練習 3 個月，再走核心＋衛星
 
 ## 之後
 
-- 第 2 階段：[開始行動：開戶到第一次扣款](../knowledge/09-getting-started-actions.md)
+- 第 2 階段：[開始行動：開戶到第一次扣款](https://github.com/recca0120/investment/blob/e835578a04021a2a5c73706515856fec2cef154b/docs/knowledge/09-getting-started-actions.md)
 - 3 個月後（約 2027-02）回顧日記，再寫一份決策紀錄

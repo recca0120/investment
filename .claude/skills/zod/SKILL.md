@@ -49,7 +49,7 @@ zod 3 → 4 改了很多（`z.iso.date()`、`z.strictObject()`、`.meta()`、`z.
 6. **檢查兩邊判斷是否一致**：
    ```bash
    uv run python .claude/skills/zod/scripts/parity_check.py <schema 檔名> <一份正確的資料.json>
-   # 例：uv run python .claude/skills/zod/scripts/parity_check.py price-series public/data/prices/VT.json
+   # 例：uv run python .claude/skills/zod/scripts/parity_check.py backtest-golden tests/site/fixtures/backtest-golden.json
    ```
    它會自動做出多餘欄位、少欄位、null、日期格式錯、日期改成數字、數字改成字串、整數改成小數等情況，分別交給 zod 和 Pydantic，列出判斷不同的地方。有 ❌ 就要處理（通常是 schema 寫法或產生器選項）
 7. `npm test`（含 `tests/site/lib/schemas.test.ts` 的同步檢查）與 `uv run pytest`（含 `tests/acceptance/test_schemas.py`）都要過

@@ -17,10 +17,9 @@
 uv run --with mutmut==3.8.1 mutmut run
 uv run --with mutmut==3.8.1 mutmut results            # 列出漏網的
 uv run --with mutmut==3.8.1 mutmut show <名稱>         # 看改了什麼
-
-# TS／JS（設定在 stryker.config.json、vitest.mutation.config.ts）
-npm run test:mutation                                   # 報告在 reports/mutation/index.html
 ```
+
+網站改成課程後（決策 0010）不再用 Stryker，改用手動突變：改壞 `public/` 一處，跑 `npm test` 確認失敗，再改回來。下面提到 Stryker 的內容是之前網站的紀錄。
 
 ## 判斷漏網的突變
 

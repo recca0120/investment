@@ -33,7 +33,7 @@
 - 設計系統共通原則：「看一下就關」的內容用浮動小卡（popover／toggletip）；要操作、內容多的才用側邊或底部面板
 - 側邊滑出面板（drawer）不適合名詞解釋：視線要移到畫面邊緣、手機上幾乎全螢幕
 - 手機上沒有滑鼠停留，改成點擊後從底部升起（bottom sheet）
-- 本站實作：#50（`site/plugins/rehype-glossary-links.mjs`、`site/components/GlossaryCards.astro`）
+- 之前網站的實作：#50（已移除，見決策 0010）
 
 ## 手機上的比較表：依項目排（#54）
 

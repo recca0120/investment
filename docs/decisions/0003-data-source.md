@@ -31,4 +31,4 @@ title: 0003 股價資料來源
 - 台股數字和證交所官方完全一致，計算過程透明、可以驗證
 - 歷史資料從上市日開始（0050 從 2003 年），比 yfinance 多 6 年
 - 美股 `Adj_Close` 和 yfinance 只差 0.005%
-- 詳細實測數據見 [股價資料來源評估](../knowledge/06-data-sources.md)
+- 詳細實測數據見 [股價資料來源評估](https://github.com/recca0120/investment/blob/e835578a04021a2a5c73706515856fec2cef154b/docs/knowledge/06-data-sources.md)

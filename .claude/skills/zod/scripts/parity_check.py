@@ -6,7 +6,6 @@
 新增或修改 site/lib/schemas.ts 後、或懷疑兩邊行為不同時執行。
 
 用法（在 repo 根目錄）：
-    uv run python .claude/skills/zod/scripts/parity_check.py price-series public/data/prices/VT.json
     uv run python .claude/skills/zod/scripts/parity_check.py backtest-golden tests/site/fixtures/backtest-golden.json
 
 第一個參數是 schemas/ 裡的檔名（不含 .schema.json）；Pydantic 模型取 src/invest/schemas/<底線名稱>.py 的 Model。
