@@ -6,46 +6,16 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
+    "dev": "vite public --base /investment/ --port 4322",
     "test": "vitest run",
-    "test:site": "astro build && vitest run",
-    "schemas": "node scripts/generate-schemas.ts && uv run python scripts/generate_models.py",
-    "test:mutation": "stryker run"
+    "schemas": "node scripts/generate-schemas.ts && uv run python scripts/generate_models.py"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.5",
-    "@astrojs/starlight": "^0.42.8",
-    "@astrojs/starlight-tailwind": "^5.0.0",
-    "@observablehq/plot": "^0.6.18",
-    "@tailwindcss/vite": "^4.3.4",
-    "astro": "^7.4.5",
-    "daisyui": "^5.7.50",
-    "github-slugger": "^2.0.0",
-    "hast-util-to-string": "^3.0.1",
-    "sharp": "^0.35.5",
-    "starlight-sidebar-topics": "^0.9.0",
-    "tailwindcss": "^4.3.4",
-    "unist-util-visit": "^5.2.0",
-    "unist-util-visit-parents": "^6.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^7.0.1",
-    "@vitest/browser-playwright": "^5.1.0",
-    "happy-dom": "^21.0.4",
-    "msw": "^3.0.3",
-    "msw-fetch-mock": "^0.7.1",
     "playwright": "^1.64.1",
-    "rehype-parse": "^9.0.1",
-    "rehype-stringify": "^10.0.1",
-    "unified": "^11.0.5",
-    "vfile": "^6.0.3",
+    "vite": "^8.0.0",
     "vitest": "^5.1.0"
   }
 }

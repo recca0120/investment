@@ -1,9 +1,8 @@
 """網站截圖：電腦日間、電腦夜間、手機（iPhone 13）各一張，交出設計前自己先看過。
 
-用法（先啟動網站：npx astro preview --port 4322 或 npm run dev）：
-  uv run --with playwright python .claude/skills/site-design/scripts/shoot.py knowledge/01-getting-started/ --out /tmp/shots
-  uv run --with playwright python .claude/skills/site-design/scripts/shoot.py knowledge/07-dca-backtest-2016-2026/ \
-      --click 'a.glossary-link' --nth 2 --out /tmp/shots    # 先點第 3 個名詞再截（看彈出的東西）
+用法（先啟動網站：npm run dev）：
+  uv run --with playwright python .claude/skills/site-design/scripts/shoot.py '#risk' --out /tmp/shots
+  uv run --with playwright python .claude/skills/site-design/scripts/shoot.py '#risk' --click .opt --nth 2 --out /tmp/shots    # 先點第 3 個選項再截
 
 用本機的 Chrome（channel="chrome"），不另外下載瀏覽器。手機用裝置模擬，不用 --window-size（headless 有最小寬度）。
 """
@@ -15,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("path", help="網站路徑，例如 knowledge/01-getting-started/")
+    ap.add_argument("path", help="網站路徑，例如 '#risk'（首頁用空字串）")
     ap.add_argument("--base", default="http://localhost:4322/investment/")
     ap.add_argument("--out", default="shots")
     ap.add_argument("--click", help="截圖前先點擊的 CSS selector")

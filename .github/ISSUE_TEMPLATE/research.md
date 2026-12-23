@@ -13,4 +13,4 @@ labels: type:research
 
 ## 完成條件
 
-- [ ] 結果寫入 `docs/knowledge/`，附資料來源
+- [ ] 結果寫進課程或 `docs/`，附資料來源

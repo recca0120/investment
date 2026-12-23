@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { jsonSchemaFiles } from '../../../site/lib/schema-files';
-import { parseGolden, parsePriceIndex, parsePriceSeries, parseFxSeries } from '../../../site/lib/schemas';
+import { parseGolden, parsePriceSeries, parseFxSeries } from '../../../site/lib/schemas';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 
@@ -19,10 +19,7 @@ describe('JSON Schema 和 zod 同步', () => {
 });
 
 describe('[#44-3] 網頁讀資料時驗證格式', () => {
-  test('真實的資料都通過驗證', () => {
-    const index = parsePriceIndex(read('public/data/prices/index.json'));
-    for (const { symbol } of index.symbols) parsePriceSeries(read(`public/data/prices/${symbol}.json`));
-    parseFxSeries(read('public/data/prices/USDTWD.json'));
+  test('Python 算出的標準答案通過驗證', () => {
     parseGolden(read('tests/site/fixtures/backtest-golden.json'));
   });
 

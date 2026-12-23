@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投資學習地圖</title>
+<meta name="description" content="給投資新手的繁體中文課程：基本觀念、ETF、台股、美股、程式交易共 29 站，每站有短文、試算和三題測驗。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13161c);--ink:light-dark(#15181e,#eef0f4);--mute:light-dark(#555c68,#a9b1be);--rule:light-dark(#d9dce2,#343a46);--soft:light-dark(#f2f3f5,#1d212a);
+--basic:light-dark(#c8102e,#ff6476);--etf:light-dark(#0a5fae,#62b0ff);--tw:light-dark(#8f5216,#e0a063);--us:light-dark(#72359a,#c594ea);--on:light-dark(#fff,#13161c);--c:var(--basic)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3,p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+header .w{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:8px}
+header a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-size:16px}
+header a:first-child{font-weight:900;margin-right:auto}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--etf);outline-offset:3px;border-radius:4px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.15;font-weight:900}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.3;font-weight:900}
+h3{font-size:20px;line-height:1.4;font-weight:700}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border:0;border-radius:24px;background:var(--c);color:var(--on);font-family:inherit;font-size:17px;line-height:1.3;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.intro{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;padding-block:20px 8px}
+.intro p{color:var(--mute);max-width:34em;margin-top:8px}
+#map svg{display:block;width:100%;overflow:visible}
+#map text{fill:var(--ink);font-family:inherit}#map a{cursor:pointer}
+#map a:hover .n,#map a:focus .n{text-decoration:underline}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px}
+.lines a{background:var(--c);color:var(--on);text-decoration:none;padding:28px clamp(16px,3vw,40px) 32px}
+.lines a:hover h3{text-decoration:underline}
+.lines .far{grid-column:1/-1;color:var(--bg)}
+.lines p{margin-top:6px;font-size:16px}
+.top{background:var(--c);color:var(--on);padding-block:24px 32px}
+.top p{margin-top:10px;font-size:18px;max-width:36em}
+.top a{display:inline-flex;min-height:44px;align-items:center}
+.les{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 64px;padding-block:40px}
+.txt h3{margin-top:28px}.txt h3:first-child{margin-top:0}.txt p{margin-top:6px;max-width:38em}
+.code{position:relative;margin-top:12px;background:var(--soft);border-radius:12px}
+.code pre{margin:0;padding:52px 16px 16px;overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.copy{position:absolute;right:8px;top:4px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink);font-family:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.calc{background:var(--soft);padding:24px;border-radius:16px;align-self:start}
+.calc label,.calc .lab{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:16px}
+.calc output{font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--c)}
+.calc .ck{justify-content:flex-start;align-items:flex-start;min-height:44px;margin-top:4px;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin:3px 0;accent-color:var(--c)}
+.seg{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:10px;font-family:inherit;font-size:16px;cursor:pointer;padding:6px}
+.seg button[aria-pressed=true]{border-color:var(--c);font-weight:700}
+.big{font-size:36px;font-weight:900;line-height:1.2;color:var(--c);margin-top:4px}
+.res{border-top:1px solid var(--rule);margin-top:20px;padding-top:16px}
+.bar{margin-top:12px;font-size:15px}.bar div{display:flex;justify-content:space-between;gap:12px}
+.bar i{display:block;height:14px;background:var(--c);min-width:2px;border-radius:2px}.bar.g i{background:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:12px;line-height:1.6}
+.quiz{border-top:1px solid var(--rule);padding-block:40px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:20px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;margin-top:8px;padding:10px 14px;border:2px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5;cursor:pointer}
+.opt:not(:disabled):hover{border-color:var(--ink)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--etf);font-weight:700}.opt.no{border-style:dashed;border-color:var(--basic)}
+.why{margin-top:10px;font-size:16px}
+.end{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:28px;min-height:48px}
+.end .plain{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--rule)}
+.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding:0;margin:24px 0 0;list-style:none}
+.plan li{border-top:6px dotted var(--c);padding-top:12px}.plan p{font-size:16px;color:var(--mute)}
+.plan.live li{border-top-style:solid}.plan a{display:inline-block;min-height:44px}.plan:has(li:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
+.sec{padding-block:40px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--rule)}thead th{border:0;font-size:15px;color:var(--mute)}
+td:first-child{width:22%;font-weight:700}td:last-child{width:22%}
+footer{border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.plan:has(li:nth-child(6)){grid-template-columns:minmax(0,1fr)}.les{grid-template-columns:minmax(0,1fr)}.qs{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:600px){.lines{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding-block:10px}td,td:first-child,td:last-child{display:block;width:auto;border:0;padding:2px 0}}
+</style></head><body>
+<header><div class="w"><a href="#map-home">投資學習地圖</a><a href="#map-home">路線圖</a><a href="#numbers">稅費速查</a></div></header>
+<main id="main" tabindex="-1" style="outline:0"><noscript><div class="w sec"><h1>投資學習地圖</h1><p>試算、測驗和進度需要 JavaScript，請開啟後再重新整理。</p></div></noscript></main>
+<footer><div class="w">內容供學習使用，不是投資建議。試算採簡化假設，不代表未來報酬。稅費與交易規則查核日：2026 年 12 月 24 日，下單或報稅前請以主管機關公告為準。進度只存在這個瀏覽器。<a href="https://github.com/recca0120/investment">GitHub 原始碼</a></div></footer>
+<script src="js/content.js"></script>
+<script src="js/etf.js"></script>
+<script src="js/tw.js"></script>
+<script src="js/us.js"></script>
+<script src="js/algo.js"></script>
+<script src="js/verify.js"></script>
+<script src="js/broker-api.js"></script>
+<script src="js/app.js"></script>
+</body></html>

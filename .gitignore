@@ -19,14 +19,13 @@ data/cache/
 # Node / site build
 node_modules/
 dist/
-.astro/
 
 # OS / IDE
 .DS_Store
 .idea/
 .vscode/
 .vitest/
-site/styles/generated/
+
 mutants/
-.stryker-tmp/
+
 reports/

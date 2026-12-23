@@ -1,6 +1,6 @@
 """運氣不好的情境：定期定額剛好在大跌前開始（issue #36）
 
-產生 docs/knowledge 文章裡的情境表；scripts/bad_luck_scenarios.py 用真實資料重算並更新文章，數字不手抄。
+產生「運氣不好時會怎樣」的情境表（原文章已移出網站，見 docs/decisions/0010-course-site.md），數字由回測算出，不手抄。
 """
 from __future__ import annotations
 
